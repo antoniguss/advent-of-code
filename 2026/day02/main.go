@@ -62,12 +62,67 @@ func part1(input string) int{
 		cur = c
 
 	}
-	fmt.Println("empty")
 	return total
 }
 
-func part2(nput string) int{
-	return 0
+func part2(input string) int{
+	fmt.Printf("input: %v\n", input)
+
+	waypoints := "roygbv"
+	pos := make(Pos)
+	for i,c := range waypoints {
+		pos[c] = i
+	}
+
+	parsed := parseInput(input)
+	ctr := make(map[rune]int)
+
+	for _, c := range parsed {
+		ctr[c] += 1
+	}
+
+	last := 'r'
+	total := 0
+	for len(ctr) > 0 {
+
+		// Find most distant waypoint
+		maxDist := 0
+		var maxWaypoint rune
+		for r := range ctr {
+			dist := pos.dist(r, last)		
+			if dist >= maxDist {
+				maxDist = dist
+				maxWaypoint = r
+			}
+		}
+
+			fmt.Printf("chosen maxWaypoint: %s, dist: %d\n", string(maxWaypoint), maxDist)
+
+			c := ctr[maxWaypoint]
+
+			total += maxDist
+			total += (c-1)*6
+			fmt.Printf("%s - %s*%d + %d \n", string(last), string(maxWaypoint), c, maxDist + (c-1)*6)
+			last = maxWaypoint
+
+			fmt.Printf("ctr: %v\n", ctr)
+			delete(ctr, maxWaypoint)
+
+	}
+	
+
+	return total
+}
+
+type Pos map[rune]int
+func (pos Pos) dist(a, b rune) int {
+
+		d := (pos[b] - pos[a])%6
+		if d <= 0 {
+			d += 6
+		}
+
+	return d
 }
 
 func parseInput(input string) (ans []rune) {

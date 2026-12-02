@@ -13,17 +13,17 @@ func Test_part1(t *testing.T) {
 		want  int
 	}{
 		{
-			name:  "example1",
+			name:  "example 1",
 			input: "roygbv",
 			want:  11,
 		},
 		{
-			name:  "example2",
+			name:  "example 2",
 			input: "vbgyor",
 			want:  30,
 		},
 		{
-			name:  "example3",
+			name:  "example 3",
 			input: "vvvvvv",
 			want:  35,
 		},
@@ -49,9 +49,24 @@ func Test_part2(t *testing.T) {
 		want  int
 	}{
 		{
-			name:  "example",
-			input: example,
-			want:  0,
+			name:  "example 1",
+			input: "vrvbvg",
+			want:  33,
+		},
+		{
+			name:  "example 2",
+			input: "groovyyoyo",
+			want:  55,
+		},
+		{
+			name:  "example 3",
+			input: "roygbvroygbvroygbv",
+			want:  103,
+		},
+		{
+			name : "example 4",
+			input: "rybryb",
+			want: 32,
 		},
 		// {
 		// 	name:  "actual",
@@ -62,7 +77,7 @@ func Test_part2(t *testing.T) {
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
 			if got := part2(tt.input); got != tt.want {
-				t.Errorf("part2() = %v, want %v", got, tt.want)
+				t.Errorf("part2(%s) = %v, want %v", tt.input, got, tt.want)
 			}
 		})
 	}
