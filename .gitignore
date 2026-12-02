@@ -23,5 +23,4 @@ target
 
 # Advent of code 
 input*.txt
-!template/src/bin/input1.txt
-!template/src/bin/input2.txt
+!**/template/input*.txt
