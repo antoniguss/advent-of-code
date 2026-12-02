@@ -38,13 +38,13 @@ func main() {
 }
 
 
-func part1(nput string) int{
+func part1(input string) int{
 	parsed := parseInput(input)
 	_ = parsed
 	return 0
 }
 
-func part2(nput string) int{
+func part2(input string) int{
 	return 0
 }
 
