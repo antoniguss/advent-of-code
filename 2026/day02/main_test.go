@@ -13,9 +13,19 @@ func Test_part1(t *testing.T) {
 		want  int
 	}{
 		{
-			name:  "example",
-			input: example,
-			want:  0,
+			name:  "example1",
+			input: "roygbv",
+			want:  11,
+		},
+		{
+			name:  "example2",
+			input: "vbgyor",
+			want:  30,
+		},
+		{
+			name:  "example3",
+			input: "vvvvvv",
+			want:  35,
 		},
 		// {
 		// 	name:  "actual",

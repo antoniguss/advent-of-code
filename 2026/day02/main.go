@@ -1,10 +1,9 @@
 package main
 
 import (
-	"embed"
+	_ "embed"
 	"flag"
 	"fmt"
-	"strconv"
 	"strings"
 
 	"github.com/antoniguss/advent-of-code/util"
@@ -38,25 +37,43 @@ func main() {
 }
 
 
-func part1(nput string) int{
+func part1(input string) int{
+
+	waypoints := "roygbv"
+	pos := make(map[rune]int)
+	for i,c := range waypoints {
+		pos[c] = i
+	}
+
 	parsed := parseInput(input)
-	_ = parsed
-	return 0
+	total := 0
+	cur := rune('r')
+	for _, c := range parsed {
+
+		// 012345012345
+		// roygbvroygbvroygbv
+		// ^     @ 
+		
+		d := (pos[c] - pos[cur] + 6)%6
+		if d <= 0 {
+			d += 6
+		}
+		total += d
+		cur = c
+
+	}
+	fmt.Println("empty")
+	return total
 }
 
 func part2(nput string) int{
 	return 0
 }
 
-func parseInput(input string) (ans []int) {
+func parseInput(input string) (ans []rune) {
 
-	for _, line := range strings.Fields(input) {
-		i, err := strconv.Atoi(line)
-		if err != nil {
-			panic("cannot parse input")
-		}
-
-		ans = append(ans, i)
+	for _, c := range input {
+		ans = append(ans, c)
 	}
 
 	return ans
