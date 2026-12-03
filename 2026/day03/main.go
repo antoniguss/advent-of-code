@@ -70,11 +70,56 @@ func part1(input string) int{
 	return total
 }
 
+
+func part2(input string) int{
+	fmt.Println()
+	g := parseInput(input)
+
+	r := len(g)
+	c := len(g[0])
+
+	total := 0
+	for i := range r {
+		for j := range c {
+
+			if !g.isTree(i,j) {
+				continue
+			}
+
+			for l := i+1; l < r; l++ {
+				for k := j+1; k < c; k++ {
+					
+					if l == i && k == j{
+						continue
+					}
+
+					if ! g.isTree(l,k)  {
+						continue
+					}
+					// fmt.Printf("%d:%d, %d:%d\n", i,j, l,k)
+
+					dr := l - i
+					dc := k - j
+					// fmt.Printf("dr: %v, dc: %v\n", dr, dc)
+
+					if g.isTree(i+dc,j-dr ) && g.isTree(l+dc, k-dr){
+						fmt.Printf("Checking %d:%d, %d:%d, %d:%d, %d:%d\n", i,j, l,k, i+dc,j-dr, l+dc,k-dr)
+						total += 1
+					}
+
+				}
+
+			}
+		}
+	}
+	return total + part1(input)
+}
+
 type grid [][]bool
 
 func (g grid) isTree(i int, j int) bool {
 
-	if i >= len(g) || j >= len(g[0]) {
+	if i >= len(g) || j >= len(g[0]) || i < 0 || j < 0{
 		return false
 	}
 
@@ -82,10 +127,6 @@ func (g grid) isTree(i int, j int) bool {
 	return g[i][j]
 
 
-}
-
-func part2(input string) int{
-	return 0
 }
 
 func parseInput(input string) (in grid) {
