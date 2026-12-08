@@ -24,7 +24,7 @@ func main() {
 	part := flag.Int("part", 1, "part 1 or 2")
 	flag.Parse()
 
-	fmt.Printf("Running part %d\n", part)
+	fmt.Printf("Running part %d\n", *part)
 
 	var ans int
 	if *part == 1 {
