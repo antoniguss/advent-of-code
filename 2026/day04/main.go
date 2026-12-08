@@ -88,8 +88,16 @@ func part1(input string) int {
 }
 
 func part2(input string) int {
-	return 0
+	parsed := parseInput(input)
+
+	input = ""
+	for s := range parsed {
+		input += s
+	}
+
+	return part1(input)
 }
+
 
 func parseInput(input string) (ans iter.Seq[string]) {
 	return strings.FieldsSeq(input)
